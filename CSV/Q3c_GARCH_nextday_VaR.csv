@@ -1,0 +1,2 @@
+"Portfolio","LastObservedDate","ForecastHorizon","ConfidenceLevel","NextMeanReturnPct","NextConditionalVolPct","NormalZ05","ReturnFifthPercentilePct","VaR95LossPct","VaR95LossDecimal","GARCHConvergenceCode"
+"Tangency_Unconstrained","2024-12-31","One next usable observation after last sample date",0.95,0.08720066522314,1.47924286152092,-1.64485362695147,-2.34593732069161,2.34593732069161,0.0234593732069161,0
