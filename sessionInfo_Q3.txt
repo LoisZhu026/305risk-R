@@ -1,0 +1,41 @@
+FIN305 Q3 runtime environment
+Run time: 2026-12-01 05:33:27 CST
+rugarch version: 1.5.6
+
+R version 4.6.2 (2026-10-29 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26200)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=Chinese (Simplified)_China.utf8 
+[2] LC_CTYPE=Chinese (Simplified)_China.utf8   
+[3] LC_MONETARY=Chinese (Simplified)_China.utf8
+[4] LC_NUMERIC=C                               
+[5] LC_TIME=Chinese (Simplified)_China.utf8    
+
+time zone: Asia/Shanghai
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+ [1] KernSmooth_2.23-27          mclust_6.1.4               
+ [3] zoo_1.9-1                   listenv_1.1.0              
+ [5] future.apply_1.21.0         xts_0.14.3                 
+ [7] pracma_2.4.6                SkewHyperbolic_0.4-2       
+ [9] fracdiff_1.5-4              grid_4.6.2                 
+[11] MASS_7.3-66                 ks_1.15.3                  
+[13] mvtnorm_1.5-0               numDeriv_2016.8-1.1        
+[15] compiler_4.6.2              codetools_0.2-20           
+[17] Rsolnp_2.0.1                Rcpp_1.1.2                 
+[19] spd_2.0-1                   future_1.82.0              
+[21] DistributionUtils_0.6-2     truncnorm_1.0-9            
+[23] lattice_0.23-1              nloptr_2.2.1               
+[25] parallelly_1.50.0           parallel_4.6.2             
+[27] Matrix_1.7-6                tools_4.6.2                
+[29] globals_0.20.0              rugarch_1.5-6              
+[31] GeneralizedHyperbolic_0.8-7
