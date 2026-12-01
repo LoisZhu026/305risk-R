@@ -2,7 +2,7 @@
 
 All current inputs, original exports and the daily hand-off are included in this
 repository. Clone/download the complete repository, open `305risk-R.Rproj`, and
-Source `R/FIN305_Q1_complete.R`. Normal analysis does not require Python or a
+Source `R/FIN305_complete.R`. Normal analysis does not require Python or a
 separate ZIP from another group member.
 
 ## Current inputs
