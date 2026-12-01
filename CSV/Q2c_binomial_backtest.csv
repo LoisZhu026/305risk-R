@@ -1,0 +1,2 @@
+"Simulations","Forecasts","Breaches","ExpectedBreaches","BreachRate","BreachRatePct","NullBreachProbability","PValue","CI95Lower","CI95Upper","SignificanceLevel","RejectAt5Pct"
+40000,2258,184,225.8,0.0814880425155004,8.14880425155004,0.1,0.00285558416657594,0.0705309453722894,0.0935449545869351,0.05,TRUE

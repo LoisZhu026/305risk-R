@@ -15,6 +15,9 @@ exports. No separate input package is needed. See
 4. To regenerate the separate development hand-off, run
    `Rscript handoff/make_handoff.R` from the project directory. An absolute path
    to either R script also works from outside the project.
+5. Source `R/FIN305_Q2.R` to regenerate the Q2 tables and figures using
+   `handoff/Q2_Q3_handoff.csv` and `CSV/Q1_portfolio_weights.csv`.
+   For updated Q1 inputs, run step 4 first.
 
 The R analysis uses base R only. Python and `openpyxl` are needed only for the
 optional original-export check: `python3 preparation/prepare_inputs.py --check`.
@@ -32,7 +35,8 @@ optional original-export check: `python3 preparation/prepare_inputs.py --check`.
     305risk-R/
     ├── 305risk-R.Rproj
     ├── R/
-    │   └── FIN305_Q1_complete.R   Main submission script. Q2 and Q3 are appended to it.
+    │   ├── FIN305_Q1_complete.R   Q1 portfolio analysis
+    │   └── FIN305_Q2.R            Q2 dependence, VaR and backtesting
     ├── data/                      Four current CSV inputs, included in the repository
     │   ├── csmar_adjusted_long.csv Five-stock adjusted prices and trading/filling flags
     │   ├── trading_calendar.csv   Full market-session calendar
