@@ -1092,7 +1092,7 @@ run_q2 <- function(q1) {
   image(seq_len(D), seq_len(D), fit_full$correlation, zlim = c(0, 1),
         col = colorRampPalette(c("#F4F8FA", "#137C8B"))(100),
         axes = FALSE, xlab = "Stock code", ylab = "",
-        main = "Q2(a). Gaussian copula normal-score correlation")
+        main = "Figure 4. Gaussian Copula Normal-Score Correlation")
   axis(1, at = seq_len(D), labels = symbols)
   axis(2, at = seq_len(D), labels = symbols, las = 1)
   for (i in seq_len(D)) for (j in seq_len(D)) {
@@ -1107,7 +1107,7 @@ run_q2 <- function(q1) {
                col = c("#137C8B", "#C27735", "#496778"),
                ylim = c(0, max(comparison$LossVaRPct) * 1.17),
                ylab = "Loss VaR (% of portfolio value)",
-               main = "Q2(b). Daily-return 95% VaR: fixed Q1 tangency weights")
+               main = "Figure 5. Daily 95% VaR Comparison: Tangency Portfolio")
   text(b, comparison$LossVaRPct, sprintf("%.3f%%", comparison$LossVaRPct), pos = 3)
   dev.off()
   png(file.path(fig_dir, "Q2c_expanding_window_backtest.png"), width = 2000, height = 1500, res = 170)
@@ -1119,7 +1119,7 @@ run_q2 <- function(q1) {
   plot_threshold[match(dates[targets], plot_dates)] <- -forecast_var * 100
   plot(plot_dates, plot_actual, type = "l", col = "#536977", lwd = 0.6,
        xlab = "Forecast date", ylab = "Daily return / threshold (%)",
-       main = "Q2(c). Observed tangency returns and expanding-window 90% VaR")
+       main = "Figure 6. Expanding-Window 90% VaR Backtest")
   lines(plot_dates, plot_threshold, col = "#B45331", lwd = 1.0)
   points(dates[targets][breach], actual[breach] * 100, pch = 16, cex = 0.40, col = "#B45331")
   legend("topright", c("Actual return", "Negative VaR threshold / breaches"),
@@ -1443,7 +1443,32 @@ run_q3 <- function(q1, q2_comparison) {
                DownMinusUpPctPoints = down - up,
                DownToUpRatio = down / up)
   }))
-
+  
+  # Q3(b): Sensitivity analysis excluding 2015 observations
+  # Keep the original full-sample GARCH volatility estimates.
+  keep <- format(vol$Date, "%Y") != "2015"
+  
+  sensitivity_2015 <- do.call(rbind, lapply(
+    c("GMV", "Tangency"),
+    function(p) {
+      x <- vol[[paste0(p, "_VolatilityPct")]]
+      up <- mean(x[keep & vol$Regime == "Up-market"])
+      down <- mean(x[keep & vol$Regime == "Down-market"])
+      
+      data.frame(
+        Portfolio = p,
+        UpMeanVolPct = up,
+        DownMeanVolPct = down,
+        UpMinusDownPctPoints = up - down
+      )
+    }
+  ))
+  
+  write_output(
+    sensitivity_2015,
+    "Q3b_sensitivity_excluding_2015.csv"
+  )
+  
   # 7. Save results and a boxplot -------------------------------------
   write.csv(regimes, file.path(csv_dir, "Q3b_CSI300_monthly_regimes.csv"), row.names = FALSE)
   write.csv(vol, file.path(csv_dir, "Q3b_daily_regime_volatility.csv"), row.names = FALSE)
